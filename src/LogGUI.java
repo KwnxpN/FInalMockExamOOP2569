@@ -11,7 +11,7 @@ public class LogGUI extends JFrame {
     private static final String FILE_NAME = "logs.txt";
 
     public LogGUI() {
-        setTitle("Log Window");
+        setTitle("Logs Window");
         setSize(600, 300);
         setLocation(200, 300); // place beside clock
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
