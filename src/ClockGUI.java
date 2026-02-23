@@ -1,10 +1,12 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import javax.swing.border.EmptyBorder;
 
-public class ClockGUI extends JFrame implements Runnable {
+public class ClockGUI extends JFrame implements Runnable, ActionListener {
 
     private JLabel dateLabel;
     private JLabel timeLabel;
@@ -13,9 +15,18 @@ public class ClockGUI extends JFrame implements Runnable {
 
     private JPanel datetimePanel;
     private JPanel actionsPanel;
+    private LogGUI logGUI;
+
+    public ClockGUI() {
+        initializeUI();
+    }
 
     public ClockGUI(LogGUI logGUI) {
+        this.logGUI = logGUI;
+        initializeUI();
+    }
 
+    private void initializeUI() {
         setTitle("Clock");
         setSize(500, 300);
         setLocation(800, 300);
@@ -52,18 +63,7 @@ public class ClockGUI extends JFrame implements Runnable {
         saveButton = new JButton("Save");
         saveButton.setFont(new Font("Arial", Font.BOLD, 16));
 
-        saveButton.addActionListener(e -> {
-            String text = inputField.getText().trim();
-            if (!text.isEmpty()) {
-                String datetime =
-                        dateLabel.getText() + " " + timeLabel.getText();
-
-                String message = datetime + ": " + text;
-
-                logGUI.addLog(message);
-                inputField.setText("");
-            }
-        });
+        saveButton.addActionListener(this);
 
         actionsPanel.add(inputField, BorderLayout.CENTER);
         actionsPanel.add(saveButton, BorderLayout.EAST);
@@ -80,6 +80,22 @@ public class ClockGUI extends JFrame implements Runnable {
         // method to set date and time to JLabel
         dateLabel.setText(date);
         timeLabel.setText(time);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent ae) {
+        if (ae.getSource().equals(saveButton)) {
+            String text = inputField.getText().trim();
+            if (!text.isEmpty()) {
+                String datetime =
+                        dateLabel.getText() + " " + timeLabel.getText();
+
+                String message = datetime + ": " + text;
+
+                this.logGUI.addLog(message);
+                inputField.setText("");
+            }
+        }
     }
 
     @Override

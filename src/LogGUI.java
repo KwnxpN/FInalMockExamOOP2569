@@ -1,10 +1,12 @@
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.*;
 import java.util.ArrayList;
 
-public class LogGUI extends JFrame {
+public class LogGUI extends JFrame implements ActionListener {
     private JTextArea logArea;
     private JLabel countLabel;
     private JButton clearButton;
@@ -40,7 +42,7 @@ public class LogGUI extends JFrame {
         clearButton = new JButton("Clear Logs");
         clearButton.setFont(new Font("Arial", Font.BOLD, 14));
 
-        clearButton.addActionListener(e -> clearLogs());
+        clearButton.addActionListener(this);
 
         bottomPanel.add(countLabel, BorderLayout.WEST);
         bottomPanel.add(clearButton, BorderLayout.EAST);
@@ -121,6 +123,13 @@ public class LogGUI extends JFrame {
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Something went wrong while loading file, Try again later.");
 
+        }
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent ae) {
+        if (ae.getSource().equals(clearButton)) {
+            clearLogs();
         }
     }
 }
