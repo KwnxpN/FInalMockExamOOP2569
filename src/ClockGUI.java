@@ -85,7 +85,7 @@ public class ClockGUI extends JFrame implements Runnable {
     @Override
     public void run() {
         DateTimeFormatter dateFormatter =
-                DateTimeFormatter.ofPattern("yyyy-MM-dd");
+                DateTimeFormatter.ofPattern("yyyy/MM/dd");
 
         DateTimeFormatter timeFormatter =
                 DateTimeFormatter.ofPattern("HH:mm:ss");
